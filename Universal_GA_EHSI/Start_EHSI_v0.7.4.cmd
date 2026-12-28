@@ -2,17 +2,17 @@
 setlocal
 cd /d "%~dp0"
 set "DESKTOP=%LOCALAPPDATA%\UniversalGAEHSI\DesktopRuntime"
-echo Universal GA EHSI v0.7.3 - Native / Hybrid data mode
+echo Universal GA EHSI v0.7.4 - Vertical terrain and weather
 if /I "%~1"=="--setup-desktop" goto setup
 if /I "%~1"=="--self-test" goto selftest
 if exist "%DESKTOP%\.ready-v0.6.0" (
-    "%DESKTOP%\Scripts\python.exe" "%~dp0Universal_GA_EHSI_v0.7.3_External.py" %*
+    "%DESKTOP%\Scripts\python.exe" "%~dp0Universal_GA_EHSI_v0.7.4_External.py" %*
 ) else (
     where python.exe >nul 2>&1
     if errorlevel 1 (
-        py.exe -3 "%~dp0Universal_GA_EHSI_v0.7.3_External.py" %*
+        py.exe -3 "%~dp0Universal_GA_EHSI_v0.7.4_External.py" %*
     ) else (
-        python.exe "%~dp0Universal_GA_EHSI_v0.7.3_External.py" %*
+        python.exe "%~dp0Universal_GA_EHSI_v0.7.4_External.py" %*
     )
 )
 set "RESULT=%ERRORLEVEL%"
@@ -23,6 +23,8 @@ if not exist "%TERRPY%" (
  echo Terrain runtime not found.
  exit /b 1
 )
+"%TERRPY%" "%~dp0test_source_modes.py"
+if errorlevel 1 exit /b 1
 "%TERRPY%" "%~dp0test_typography.py"
 if errorlevel 1 exit /b 1
 "%TERRPY%" "%~dp0test_terrain.py"

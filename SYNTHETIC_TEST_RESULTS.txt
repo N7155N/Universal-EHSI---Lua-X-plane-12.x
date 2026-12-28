@@ -1,7 +1,12 @@
-v0.7.3 minimal package validation (not a continuation of terrain inspection)
-3 isolated source-mode fixture tests PASS (native never instantiates external adapters; preference persistence/one-launch override; radio permission gating).
-Python and embedded JavaScript syntax PASS.
-Existing frozen terrain hashes and typography token/port/alert checks PASS, plus inherited Node synthetic checks.
-No actual X-Plane, external DB, Windows UI, production timing or endurance tests run.
-This release implements source choice and enforcement, not all planned providers.
-Native geography, native airspace, native terrain and hybrid native fallback remain unavailable; do not interpret unavailable terrain as clear.
+v0.7.4 test build
+PASS — Python compilation; Native/Hybrid isolation and preference fixtures (3).
+PASS — in-memory terrain grid tests (7), including 160 NM MAX81, peaks, voids,
+       seam/corner maxima, negative values, missing runtime and unsupported range.
+PASS — embedded JS syntax, existing typography/port/alert invariants,
+       mock canvas renderer and new VSD profile tests: maxima, unknown flags,
+       direction/layout, Native denial, default weather opacity and ranges.
+GeoTIFF/SQLite production-like raster fixture not run: rasterio unavailable
+in this environment. Included Windows self-test can run with importer runtime.
+No actual Windows/WebView, live X-Plane, local Sonny data or datum audit results.
+No alerts enabled. 160 NM runtime performance not verified on local database.
+PASS — read-only datum metadata audit with synthetic SQLite; actual point sample audit pending.

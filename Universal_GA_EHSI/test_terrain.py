@@ -47,7 +47,7 @@ class Tests(unittest.TestCase):
         d,a,b=frame(Fixture([(-2,50)],[(-2,50,1800,3600,61)]),50.5,-1,5)
         self.assertEqual(a.max(),61);self.assertTrue(b.any())
     def test_unsupported_and_missing_runtime(self):
-        with self.assertRaises(ValueError):max_grid(Fixture([]),.5,.5,.01,160)
+        with self.assertRaises(ValueError):max_grid(Fixture([]),.5,.5,.01,320)
         c=TerrainClient(pathlib.Path('nonexistent-python'),pathlib.Path('nonexistent-db'))
         self.assertIn('error',c.query(.5,.5,.01,5));c.close()
     def test_four_tile_corner(self):

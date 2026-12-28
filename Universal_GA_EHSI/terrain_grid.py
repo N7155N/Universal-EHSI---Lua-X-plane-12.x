@@ -7,7 +7,7 @@ import numpy as np
 N=3601
 VOID=-32768
 SIZE=512
-LEVELS={5:1,10:3,20:9,40:27,80:27}
+LEVELS={5:1,10:3,20:9,40:27,80:27,160:81}
 PAD=1.20
 
 def world_y(lat):

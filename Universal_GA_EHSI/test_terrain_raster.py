@@ -34,7 +34,7 @@ def run():
     with tempfile.TemporaryDirectory(prefix="ehsi_071_fixture_") as tmp:
         db=build(Path(tmp)); before=hashlib.sha256(db.read_bytes()).hexdigest()
         with Engine(db) as e:
-            for r in (5,10,20,40,80):
+            for r in (5,10,20,40,80,160):
                 d,a,b=frame(e,50.5,.5,r,512)
                 check(a.max()>=700 and b.any(),f"{r} NM: real GeoTIFF maximum and void support")
             d,a,b=frame(e,50.5,0,5,512)

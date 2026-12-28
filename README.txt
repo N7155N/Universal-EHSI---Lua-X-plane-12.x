@@ -1,40 +1,28 @@
-UNIVERSAL GA EHSI v0.7.3 — NATIVE / HYBRID SOURCE SELECTION
-==========================================================
-Based on the supplied v0.7.2 package. Extract to a NEW directory.
-Close the previous EHSI first: same loopback HTTP 8768 and UDP 49103.
-Run Start_EHSI_v0.7.3.cmd. First launch opens the data mode selector.
-Choice saved separately at %LOCALAPPDATA%\UniversalGAEHSI_v073\data_mode.json.
-To change it, close EHSI and run Choose_Data_Mode.cmd (or --choose-data-mode).
-No X-Plane bridge, telemetry, databases, importers or existing EHSI files changed.
-The previous WebView desktop runtime/profile and typography engine are reused.
+UNIVERSAL GA EHSI v0.7.4 — VERTICAL TERRAIN & WEATHER TEST BUILD
+================================================================
+Extract into a NEW directory. Close v0.7.3 first (HTTP 8768 / UDP 49103).
+Double-click Start_EHSI_v0.7.4.cmd. Existing data-mode choice is retained;
+Choose_Data_Mode.cmd reopens the selector. Existing simulator bridge, local
+databases, ports and desktop runtime remain unchanged.
 
-Native: no external database access or terrain runtime requirement. Existing
-native airport symbols; optional native radio chart data requires permission
-confirmation. Live HSI/CDI etc continue on the existing telemetry regardless
-of chart licence checkbox. Native basemap, airspace and terrain are explicitly
-unavailable pending implementation; neutral background is labelled BASEMAP N/A.
-There is no substitute external data in Native.
+ARC: VSD is enabled by default. SETUP > Vertical situation display: toggle
+VSD, select TRK (default) or HDG, and corridor half-width (0.5 NM default).
+NAV profile disabled because reliable route geometry is not implemented.
+The VSD uses existing Sonny max-grid terrain in Hybrid and is independent
+of the WX / TERR map overlay toggle. The ARC returns to its original geometry
+when VSD is disabled. Native mode has no terrain provider yet.
+Terrain/altitude datum remains UNVERIFIED; no terrain alerts or clearance
+claims. A cyan trend is a 90-second constant VS/GS extrapolation in live TRK
+only; dotted level reference is not guidance. Unknown profile bins hatched.
+160 NM added experimentally (MAX81), ranges above 160 remain unavailable.
+Weather opacity defaults to 85% (SETUP adjustable), night presentation dimmed;
+same weather acquisition, thresholds, interpolation and age/coverage rules.
 
-Hybrid: existing Natural Earth / indexed GeoData, OpenAIP airspace/VRP +
-military airport enrichment, Sonny terrain worker and native airport symbols.
-Native radio chart layer remains opt-in where permitted. If external data are
-missing, availability is reported without silently using another provider.
-Native terrain fallback, native airspace fallback, new native vector layers,
-obstacle display and additional airport/navaid supplementation are still pending.
-See FROZEN_DATA_SOURCE_ALLOCATION_v1.0.md for intended vs operational sources.
-The existing terrain proximity display is unchanged, provisional, no alerts.
+Datum audit: in Universal_GA_EHSI run Terrain_Datum_Check.cmd. See
+Terrain_Datum_Validation_v0.7.4.md for optional bridge and reference points.
+The audit never changes simulator data or certifies vertical datum.
 
-PowerShell:
-  & .\Start_EHSI_v0.7.3.cmd
-  & .\Start_EHSI_v0.7.3.cmd --choose-data-mode
-  & .\Start_EHSI_v0.7.3.cmd --demo --browser --data-mode native
-  & .\Start_EHSI_v0.7.3.cmd --demo --browser --data-mode hybrid
-Explicit --data-mode overrides for one launch only. Add --allow-native-radio
-only if licence permits that independent display. No change to simulator GPS.
-Optional side-by-side installer: Install_Universal_GA_EHSI_v0.7.3.cmd.
-Refuses to overwrite existing destination; default K:\Downloads\Universal_GA_EHSI_v0.7.3_Installed.
-
-No new LAB/terrain endurance or display tests were performed per instruction.
-Source/JS syntax and mode isolation reviewed; see SYNTHETIC_TEST_RESULTS.txt.
-For rollback simply close v0.7.3 and start your unchanged v0.7.2.
-Simulation only; not for real-world navigation.
+Simulation only. Static, synthetic JS and in-memory terrain tests performed;
+actual local source checks, GeoTIFF fixture in this environment, Windows /
+WebView and X-Plane operation remain outstanding. See SYNTHETIC_TEST_RESULTS.
+Rollback: close this build and start the unchanged v0.7.3.

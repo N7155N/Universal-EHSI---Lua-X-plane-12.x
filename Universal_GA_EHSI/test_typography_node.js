@@ -1,7 +1,7 @@
 // Synthetic execution of real embedded renderer with a fake Canvas/DOM, not a browser/DPI measurement.
 'use strict';
 const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
-const root=__dirname,src=fs.readFileSync(path.join(root,'Universal_GA_EHSI_v0.7.3_External.py'),'utf8');
+const root=__dirname,src=fs.readFileSync(path.join(root,'Universal_GA_EHSI_v0.7.4_External.py'),'utf8');
 const html=src.split("HTML = r'''")[1].split("'''")[0].replace('/* TYPOGRAPHY_HELPER */',fs.readFileSync(path.join(root,'typography.js'),'utf8'));
 const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]);
 let viewport={width:768,height:800},drawn=[],transforms=[],writes=0,clock=10000;
@@ -13,7 +13,7 @@ function fakeContext(){
  return {width:w,actualBoundingBoxLeft:c.textAlign==='center'?w/2:c.textAlign==='right'?w:0,actualBoundingBoxRight:c.textAlign==='center'?w/2:c.textAlign==='right'?0:w,actualBoundingBoxAscent:size*(c.textBaseline==='middle'?.41:.78),actualBoundingBoxDescent:size*(c.textBaseline==='middle'?.41:.19)}};
  c.fillText=(t,x,y)=>drawn.push({t,x,y,font:c.font,align:c.textAlign,baseline:c.textBaseline});
  c.strokeText=()=>{};c.setTransform=(...a)=>transforms.push(a);
- for(let k of ['clearRect','fillRect','drawImage','beginPath','moveTo','lineTo','arc','closePath','clip','translate','rotate','stroke','fill','rect','setLineDash'])c[k]=()=>{};
+ for(let k of ['clearRect','strokeRect','fillRect','drawImage','beginPath','moveTo','lineTo','arc','closePath','clip','translate','rotate','stroke','fill','rect','setLineDash'])c[k]=()=>{};
  return c
 }
 const elements=new Map();
@@ -83,5 +83,16 @@ pass('recovery; mandatory placement failure exposed; simultaneous status slots',
 pass('endurance recorder percentile and bounded storage',`
  assert.equal(typePercentile([1,2,3,4,5],.95),5);assert.equal(typeSummary([1,2,3]).mean,2);
  typePerfStart(900);typePerfPaint(performance.now(),12);assert.equal(typePerf.paint.length,1);typePerfCallback(performance.now(),14);assert.equal(typePerf.callbacks.length,1);typePerf=null;
+ `);
+pass('VSD grid peaks, unknown bins, range and Native gate',`
+ live=false;hasPosition=true;dataSources={terrain_available:true};$('vsdEnabled').checked=true;$('vsdDirection').value='TRK';$('vsdWidth').value='0.5';range=20;plotMode('ARC');assert.equal(CY,1070);assert.equal(R,720);
+ let c=camera(),span=R/c.scale*1.2;terrFrame={cx:c.wx,cy:c.wy,span,range_nm:range,size:64,v:new Int16Array(4096).fill(100),bad:new Uint8Array(4096),factor:9};
+ let bins=vsdBins(terrFrame,c,heading,range,.5);assert.equal(bins.length,64);assert(bins.every(a=>a.max===100&&!a.unknown));
+ terrFrame.v.fill(900);terrFrame.bad.fill(1);bins=vsdBins(terrFrame,c,heading,range,.5);assert(bins.every(a=>a.max===900&&a.unknown));
+ terrFrame.bad.fill(0);terrError='';setTerrain(false);terrFrame={cx:c.wx,cy:c.wy,span,range_nm:range,size:64,v:new Int16Array(4096).fill(100),bad:new Uint8Array(4096),factor:9};
+ updateVsd(c,performance.now());assert(vsdCurrent(c,performance.now()));draw(performance.now());assert(drawn.some(a=>a.t.includes('VSD · TRK')));assert(drawn.some(a=>a.t==='DATUM UNVERIFIED'));
+ dataSources={terrain_available:false};assert(!terrainAllowed());assert(!vsdCurrent(c,performance.now()));draw(performance.now());assert(drawn.some(a=>a.t==='SOURCE UNAVAILABLE'));
+ $('vsdEnabled').checked=false;applyVsdLayout();assert.equal(CY,1440);assert.equal(R,1040);plotMode('MAP');assert.equal(R,700);assert(!vsdActive());
+ assert.equal(wxOpacity,.85);assert(TERR_RANGES.includes(160)&&!TERR_RANGES.includes(320));
  `);
 console.log('SYNTHETIC RENDERER TESTS PASSED — fake DOM/Canvas; no WebView performance claims');

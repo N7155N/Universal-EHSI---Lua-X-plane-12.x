@@ -1,4 +1,4 @@
-"""Universal GA EHSI external read-only instrument — v0.7.3 (Universal GA instrument housing).
+"""Universal GA EHSI external read-only instrument — v0.7.4 (Universal GA instrument housing).
 Python 3 standard library core; optional isolated Windows WebView2 desktop presentation.
 No simulator or database modification. Live Windows validation still required.
 """
@@ -22,7 +22,7 @@ from http.client import HTTPConnection, HTTPException
 from terrain_client import TerrainClient
 from data_sources import (resolve_choice, source_status, UnavailableGeography, UnavailableOverlay, UnavailableTerrain)
 
-VERSION = "0.7.3"
+VERSION = "0.7.4"
 DEFAULT_GPKG = r"D:\GeoData\Sources\NaturalEarth\natural_earth_vector.gpkg"
 LEGACY_GPKG = r"K:\Downloads\NaturalEarth\packages\natural_earth_vector.gpkg"
 SIZE = 512
@@ -1380,7 +1380,7 @@ def run_desktop(server,url,framed=False):
             return False
         return True
     except (ImportError,ModuleNotFoundError) as e:
-        print("Desktop support not installed; using browser housing. Run Start_EHSI_v0.7.3.cmd --setup-desktop.",flush=True)
+        print("Desktop support not installed; using browser housing. Run Start_EHSI_v0.7.4.cmd --setup-desktop.",flush=True)
         return False
     except Exception as e:
         print("Desktop host unavailable:",repr(e),". Falling back to standard browser.",flush=True)
@@ -1624,7 +1624,7 @@ aside .stat{font-size:var(--ui-stat)}
  background:#0b171ef5;border:1px solid #ffc36b;padding:8px;color:#ffc36b;font:600 12px/1.3 var(--ui-font);white-space:pre-wrap;overflow-wrap:anywhere;pointer-events:auto}
 </style></head>
 <body><main><div class="front">
-<header><div class="instrument-drag" title="Drag instrument window"><h1>UNIVERSAL GA EHSI</h1></div><span class="header-model">v0.7.3</span><button id="closeInstrument" aria-label="Close EHSI" hidden>×</button></header>
+<header><div class="instrument-drag" title="Drag instrument window"><h1>UNIVERSAL GA EHSI</h1></div><span class="header-model">v0.7.4</span><button id="closeInstrument" aria-label="Close EHSI" hidden>×</button></header>
 <div class="rail left" aria-label="Display and navigation controls">
 <button id="modeHSI">HSI</button><button id="modeMAP" class="active">MAP</button><button id="modeARC">ARC</button>
 <button id="xnavAirports" aria-pressed="true" class="active">APT</button><button id="xnavRadio" aria-pressed="true" class="active">NAV</button><button id="xnavILS" aria-pressed="true" class="active">ILS</button>
@@ -1637,9 +1637,9 @@ aside .stat{font-size:var(--ui-stat)}
 <div class="bottomkeys"><button id="day" class="active">DAY</button><button id="night">NIGHT</button><button id="diagnostics" aria-expanded="false" title="Settings and performance diagnostics">SETUP</button></div>
 <div class="knobunit horizontal reverse"><button id="brightnessKnob" class="knob" role="slider" aria-label="Display brightness" aria-valuemin="25" aria-valuemax="100" aria-valuenow="100"></button><div><span class="knoblabel">BRT</span><span id="brightnessValue" class="knobvalue">100%</span></div></div></div>
 </div>
-<aside id="setupPanel" hidden aria-label="Settings and performance diagnostics"><div class="buttons"><strong>SETUP / DIAGNOSTICS</strong><button id="closeSetup">CLOSE</button></div><span id="status">Loading database…</span><section><h2>Geographical data mode</h2><div class="hint" id="sourceMode">Loading source information…</div><small id="sourceDetails"></small><p><small>To change mode, close EHSI and use Start_EHSI_v0.7.3.cmd --choose-data-mode.</small></p></section><section><h2>Display settings</h2><div class="field"><label for="layerIsolation">Layer isolation</label><select id="layerIsolation"><option value="all">All layers</option><option value="weather">Weather only</option><option value="terrain">Terrain only</option><option value="traffic">Traffic only</option><option value="geo">Geography only</option></select></div><small>Flight instruments remain visible. Select MAP and enable WX/TFC for testing.</small><div class="field"><label for="range">Range NM</label><select class="range-select" id="range" aria-label="Range NM"><option>5</option><option>10</option><option selected>20</option><option>40</option><option>80</option><option>160</option><option>320</option><option>640</option><option>1280</option></select></div><div class="field"><label for="orientation">Orientation</label><select id="orientation"><option value="HDG">Heading up</option><option value="NORTH">North up</option><option value="TRK">Track up</option></select></div><div class="field"><label for="declutter">Detail</label><select id="declutter"><option value="FULL">FULL</option><option value="AUTO" selected>AUTO</option><option value="MIN">MIN</option></select></div><div class="knobunit"><span class="knoblabel">PANEL LIGHTING</span><button id="panelKnob" class="knob" role="slider" aria-label="Night button backlighting" aria-valuemin="30" aria-valuemax="100" aria-valuenow="85"></button><span id="panelValue" class="knobvalue">85%</span></div></section><section><h2>Traffic · 5 NM</h2><div class="hint" id="trafficStatus">TFC off</div><small>Simulator TCAS targets only; relative altitude in hundreds of feet. No collision advisories.</small></section><section><h2>Potential convective weather</h2><div class="hint" id="convStatus">WX off</div><small>CONV? indicates deep, dense precipitating cloud inferred from RADR. Not confirmed thunderstorms or lightning.</small></section><section><h2>OpenAIP · aeronautical overlays</h2><div class="hint" id="aipStatus">Both layers off · local indexed database</div><small>Source: openAIP · magenta class A/MATZ · blue controlled/ATZ · red restricted/danger/prohibited · muted advisory. * conditional; activation not verified · simulation only</small></section>
+<aside id="setupPanel" hidden aria-label="Settings and performance diagnostics"><div class="buttons"><strong>SETUP / DIAGNOSTICS</strong><button id="closeSetup">CLOSE</button></div><span id="status">Loading database…</span><section><h2>Geographical data mode</h2><div class="hint" id="sourceMode">Loading source information…</div><small id="sourceDetails"></small><p><small>To change mode, close EHSI and use Start_EHSI_v0.7.4.cmd --choose-data-mode.</small></p></section><section><h2>Display settings</h2><div class="field"><label for="layerIsolation">Layer isolation</label><select id="layerIsolation"><option value="all">All layers</option><option value="weather">Weather only</option><option value="terrain">Terrain only</option><option value="traffic">Traffic only</option><option value="geo">Geography only</option></select></div><small>Flight instruments remain visible. Select MAP and enable WX/TFC for testing.</small><div class="field"><label for="range">Range NM</label><select class="range-select" id="range" aria-label="Range NM"><option>5</option><option>10</option><option selected>20</option><option>40</option><option>80</option><option>160</option><option>320</option><option>640</option><option>1280</option></select></div><div class="field"><label for="orientation">Orientation</label><select id="orientation"><option value="HDG">Heading up</option><option value="NORTH">North up</option><option value="TRK">Track up</option></select></div><div class="field"><label for="declutter">Detail</label><select id="declutter"><option value="FULL">FULL</option><option value="AUTO" selected>AUTO</option><option value="MIN">MIN</option></select></div><div class="knobunit"><span class="knoblabel">PANEL LIGHTING</span><button id="panelKnob" class="knob" role="slider" aria-label="Night button backlighting" aria-valuemin="30" aria-valuemax="100" aria-valuenow="85"></button><span id="panelValue" class="knobvalue">85%</span></div></section><section><h2>Traffic · 5 NM</h2><div class="hint" id="trafficStatus">TFC off</div><small>Simulator TCAS targets only; relative altitude in hundreds of feet. No collision advisories.</small></section><section><h2>Potential convective weather</h2><div class="hint" id="convStatus">WX off</div><small>CONV? indicates deep, dense precipitating cloud inferred from RADR. Not confirmed thunderstorms or lightning.</small></section><section><h2>OpenAIP · aeronautical overlays</h2><div class="hint" id="aipStatus">Both layers off · local indexed database</div><small>Source: openAIP · magenta class A/MATZ · blue controlled/ATZ · red restricted/danger/prohibited · muted advisory. * conditional; activation not verified · simulation only</small></section>
 <section><h2>X-Plane · navigation overlays</h2><div class="hint" id="xnavStatus">Discovering local navdata…</div><div class="hint" id="xnavVisible">Visible: —</div><small>Blue: airport · magenta: matched military · purple: radio aid · amber: localizer approach axis (5 NM symbol, not coverage or guidance). Simulation only.</small></section>
-<section><h2>Terrain proximity · TEST</h2><div class="hint" id="terrStatus">Off</div><small>Simulation only · vertical datum unverified · provisional bands: red ≤100 ft below aircraft (or above), yellow 101–1000 ft below; grey hatch = unknown coverage. No alerts. 5–80 NM only.</small><div class="field" id="terrDemoField" hidden><label for="terrDemoAlt">Demo MSL ft</label><input type="number" id="terrDemoAlt" value="6000" min="-1000" max="50000" step="100"></div></section><section><h2>Simulated precipitation</h2><div class="field"><label for="wxOpacity">WX opacity</label><input id="wxOpacity" type="range" min="20" max="100" value="45"></div><div class="hint" id="wxStatus">Off</div><div id="wxCompact" hidden></div><small>30 s refresh · grey = unobserved · amber WX STALE = retained old image. Relative intensity, not dBZ.</small></section><section id="livePanel"><h2>Live X-Plane telemetry</h2><div class="field"><label for="side">Receiver</label><select id="side"><option value="pilot">Pilot</option><option value="copilot">Copilot</option></select></div><div class="stats"><div><div class="stat" id="liveGS">—</div><div class="metric">GS · kt</div></div><div><div class="stat" id="liveAlt">—</div><div class="metric">Altitude · ft</div></div><div><div class="stat" id="liveAge">—</div><div class="metric">Packet age · ms</div></div><div><div class="stat" id="liveCount">0</div><div class="metric">Packets received</div></div></div><p class="hint" id="linkState">Waiting for SDP1 EHSI telemetry on UDP 49103.</p></section><section id="demoPanel" hidden><h2>Demo aircraft</h2><div class="field"><label for="lat">Latitude</label><input id="lat" type="number" min="-80" max="80" step=".001" value="51.151"></div><div class="field"><label for="lon">Longitude</label><input id="lon" type="number" min="-180" max="180" step=".001" value="0.190"></div><button class="wide" id="jump">Centre on coordinates</button>
+<section><h2>Terrain proximity · TEST</h2><div class="hint" id="terrStatus">Off</div><small>Simulation only · vertical datum unverified · provisional bands: red ≤100 ft below aircraft (or above), yellow 101–1000 ft below; grey hatch = unknown coverage. No alerts. 5–160 NM (160 NM experimental). Datum warning retained pending local evidence.</small><div class="field" id="terrDemoField" hidden><label for="terrDemoAlt">Demo MSL ft</label><input type="number" id="terrDemoAlt" value="6000" min="-1000" max="50000" step="100"></div></section><section><h2>Vertical situation display · ARC</h2><div class="field"><label for="vsdEnabled">Show VSD in ARC</label><input type="checkbox" id="vsdEnabled" checked></div><div class="field"><label for="vsdDirection">Profile direction</label><select id="vsdDirection"><option value="TRK">Ground track</option><option value="HDG">True heading</option><option value="NAV" disabled>NAV · route geometry unavailable</option></select></div><div class="field"><label for="vsdWidth">Corridor half-width NM</label><select id="vsdWidth"><option>0.25</option><option selected>0.5</option><option>1</option></select></div><div class="hint" id="vsdStatus">ARC only</div><small>Sonny grid maxima; informational, not radar or clearance guidance. Cyan trend is 90 seconds of constant VS/GS in TRK only. Unknown elevations are hatched.</small></section><section><h2>Simulated precipitation</h2><div class="field"><label for="wxOpacity">WX opacity</label><input id="wxOpacity" type="range" min="20" max="100" value="85"></div><div class="hint" id="wxStatus">Off</div><div id="wxCompact" hidden></div><small>30 s refresh · grey = unobserved · amber WX STALE = retained old image. Relative intensity, not dBZ.</small></section><section id="livePanel"><h2>Live X-Plane telemetry</h2><div class="field"><label for="side">Receiver</label><select id="side"><option value="pilot">Pilot</option><option value="copilot">Copilot</option></select></div><div class="stats"><div><div class="stat" id="liveGS">—</div><div class="metric">GS · kt</div></div><div><div class="stat" id="liveAlt">—</div><div class="metric">Altitude · ft</div></div><div><div class="stat" id="liveAge">—</div><div class="metric">Packet age · ms</div></div><div><div class="stat" id="liveCount">0</div><div class="metric">Packets received</div></div></div><p class="hint" id="linkState">Waiting for SDP1 EHSI telemetry on UDP 49103.</p></section><section id="demoPanel" hidden><h2>Demo aircraft</h2><div class="field"><label for="lat">Latitude</label><input id="lat" type="number" min="-80" max="80" step=".001" value="51.151"></div><div class="field"><label for="lon">Longitude</label><input id="lon" type="number" min="-180" max="180" step=".001" value="0.190"></div><button class="wide" id="jump">Centre on coordinates</button>
 <div class="field"><label for="heading">Heading °</label><input id="heading" type="number" min="0" max="359" step="1" value="224"></div><div class="field"><label for="speed">Groundspeed kt</label><input id="speed" type="number" min="0" max="6000" step="10" value="120"></div>
 <div class="buttons"><button id="move">Start flight demo</button><button id="turn">Auto turn</button></div><p class="hint">Drag the map to reposition. Scroll to change range. Demo telemetry only — not connected to X-Plane.</p></section>
 <section><h2>Rendering and buffer</h2><div class="stats"><div><div class="stat" id="fps">—</div><div class="metric">Paints/s (50 cap)</div></div><div><div class="stat" id="cpu">—</div><div class="metric">Mean paint CPU ms</div></div><div><div class="stat" id="cache">—</div><div class="metric">Buffered tiles</div></div><div><div class="stat" id="fetches">0</div><div class="metric">Local tile fetches</div></div><div><div class="stat" id="build">—</div><div class="metric">Last tile build ms</div></div><div><div class="stat" id="detail">—</div><div class="metric">Data resolution</div></div></div>
@@ -1699,7 +1699,7 @@ function pollTelemetry(){
 }
 function plotMode(m){
  if(m==='HSI'&&displayMode!=='HSI'&&wxOn){wxCancel();wxRelease();wxNext=0}
- displayMode=m;$('orientation').disabled=m==='HSI';CY=m==='ARC'?1440:1010;R=m==='ARC'?1040:700;
+ displayMode=m;$('orientation').disabled=m==='HSI';applyVsdLayout();
  for(let v of ['HSI','MAP','ARC'])$('mode'+v).classList.toggle('active',m===v);
  changed();
 }
@@ -2286,7 +2286,7 @@ function drawConvection(c,occupied){
 }
 
 const WX_INTERVAL_MS=30000,WX_FRAME_TTL_MS=120000,WX_SAMPLE_TTL_S=85,WX_RASTER_SIZE=512;
-let wxOpacity=0.45; $('wxOpacity').oninput=()=>{wxOpacity=Number($('wxOpacity').value)/100;dirty=true};
+let wxOpacity=0.85; $('wxOpacity').oninput=()=>{wxOpacity=Number($('wxOpacity').value)/100;dirty=true};
 let wxAnchor=null,wxStage=0,wxAttempts=0,wxLocalBest=null,wxCacheLoaded=false;
 const WX_CACHE_KEY='universal.ga.ehsi.weather.v071';
 function wxLoadCache(){if(wxCacheLoaded)return;wxCacheLoaded=true;try{let d=JSON.parse(localStorage.getItem(WX_CACHE_KEY)||'null');if(!d||!Number.isFinite(d.saved)||Date.now()-d.saved>86400000||Date.now()<d.saved||![d.cx,d.cy,d.span,d.coverage,d.sampleAge].every(Number.isFinite)||d.span<=0||typeof d.png!=='string')return;let im=new Image();im.onload=()=>{if(!wxOn||wxRaster)return;let [cx,cy]=world(lon,lat);if(Math.abs(wrap(cx-d.cx+.5,1)-.5)>d.span||Math.abs(cy-d.cy)>d.span)return;let cn=document.createElement('canvas');cn.width=cn.height=WX_RASTER_SIZE;cn.getContext('2d').drawImage(im,0,0,cn.width,cn.height);let now=performance.now();wxRaster={cn,cx:d.cx,cy:d.cy,span:d.span,coverage:d.coverage,receipt:now,expiry:now+WX_FRAME_TTL_MS-Math.max(WX_FRAME_TTL_MS+1,Date.now()-d.saved+d.sampleAge*1000),convective:[]};wxStatus('cached · stale');};im.src=d.png}catch(e){}}
@@ -2518,18 +2518,20 @@ function drawWX(c){
  let left=clamp(x,-r,r),right=clamp(x+w,-r,r),top=clamp(y,-r,r),bottom=clamp(y+w,-r,r);
  ctx.fillRect(-r,-r,2*r,top+r);ctx.fillRect(-r,bottom,2*r,r-bottom);
  if(bottom>top){ctx.fillRect(-r,top,left+r,bottom-top);ctx.fillRect(right,top,r-right,bottom-top)}
- ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(cn,x,y,w,w);ctx.restore()
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';if(mode==='night')ctx.filter='brightness(.68) saturate(1.15)';ctx.drawImage(cn,x,y,w,w);ctx.restore()
 }
 // Independent terrain proximity surface. No predictive alerts, no simulator writes.
 // The raster is a north-up Mercator maximum grid; colour is relative to current MSL altitude.
 let terrOn=false,terrFrame=null,terrBusy=false,terrNext=0,terrGeneration=0,terrError='',terrRequests=0,terrAccepted=0,terrFailed=0;
-const TERR_RANGES=[5,10,20,40,80],TERR_PAD=1.20,TERR_INTERVAL=500;
+const TERR_RANGES=[5,10,20,40,80,160],TERR_PAD=1.20,TERR_INTERVAL=500;
 function terrainAltitude(){
  if(!live){let a=Number($('terrDemoAlt').value);return $('terrDemoAlt').value!==''&&Number.isFinite(a)&&a>=-1000&&a<=50000?a:null}
  // Frozen bridge falls back to zero when elevation dataref unavailable: fail closed.
  return liveFresh()&&Number.isFinite(telemetry?.alt_ft)&&telemetry.alt_ft!==0?telemetry.alt_ft:null;
 }
-function terrainAllowed(){return terrOn&&dataSources?.terrain_available!==false&&mapAllowed()&&TERR_RANGES.includes(range)&&terrainAltitude()!==null}
+function terrainNeed(){return terrOn||vsdActive()}
+function terrainReason(){return !mapAllowed()?'MAP / ARC REQUIRED':dataSources?.terrain_available!==true?'SOURCE UNAVAILABLE':!TERR_RANGES.includes(range)?'RANGE 5–160 NM':terrainAltitude()===null?'ALT / LINK UNAVAILABLE':null}
+function terrainAllowed(){return terrainNeed()&&!terrainReason()}
 function setTerrain(on){
  terrOn=on;terrGeneration++;terrFrame=null;terrNext=0;terrError='';if(!on)delete surfaces.terrain;
  $('terr').classList.toggle('active',on);$('terr').setAttribute('aria-pressed',String(on));
@@ -2541,7 +2543,7 @@ function terrainInside(c,f,guard=1.0){
  let rad=R/c.scale;
  return f&&f.range_nm===range&&Math.abs(c.wx-f.cx)+rad*guard<=f.span&&Math.abs(c.wy-f.cy)+rad*guard<=f.span
 }
-function terrainDiagnostics(){return {enabled:terrOn,alerts:false,datum:'UNVERIFIED',range_nm:range,factor:terrFrame?.factor??null,requests:terrRequests,accepted:terrAccepted,failed:terrFailed,buffer_complete_pct:terrFrame?.complete_pct??null,grid_ms:terrFrame?.elapsed_ms??null,error:terrError,cache:terrFrame?.cache??null}}
+function terrainDiagnostics(){return {enabled:terrOn,reason:terrainReason(),vsd:{enabled:vsdActive(),direction:$('vsdDirection').value,half_width_nm:Number($('vsdWidth').value),complete_bins:vsdCache?.bins.filter(b=>!b.unknown).length??null},alerts:false,datum:'UNVERIFIED',range_nm:range,factor:terrFrame?.factor??null,requests:terrRequests,accepted:terrAccepted,failed:terrFailed,buffer_complete_pct:terrFrame?.complete_pct??null,grid_ms:terrFrame?.elapsed_ms??null,error:terrError,cache:terrFrame?.cache??null}}
 function terrainDecode(d){
  if(d.alerts!==false||d.datum!=='UNVERIFIED'||d.size!==512||!Number.isFinite(d.cx)||!Number.isFinite(d.cy)||!Number.isFinite(d.span)||d.span<=0)throw Error('Invalid terrain frame');
  let m=atob(d.maxima),u=atob(d.unknown),n=d.size*d.size;
@@ -2565,23 +2567,23 @@ function terrainColour(f,alt){
  g.putImageData(im,0,0);f.painted=alt;f.palette=mode;
 }
 function terrainPoll(now){
- if(!terrOn)return;
- let msg=!mapAllowed()?'MAP / ARC required':!TERR_RANGES.includes(range)?'Range unsupported · 5–80 NM':terrainAltitude()===null?'Altitude unavailable / stale':null;
- if(msg){$('terrStatus').textContent=msg+' · TEST';return}
+ if(!terrainNeed()){vsdCache=null;return;}
+ let msg=terrainReason();
+ if(msg){$('terrStatus').textContent=msg+' · TEST';vsdCache=null;return}
  if(now<terrNext)return;
  terrNext=now+TERR_INTERVAL;
  let c=camera(),alt=terrainAltitude();
- if(terrFrame&&terrainInside(c,terrFrame)){terrainColour(terrFrame,alt);dirty=true}
+ if(terrFrame&&terrainInside(c,terrFrame)){if(terrOn)terrainColour(terrFrame,alt);if(vsdActive())updateVsd(c,now);dirty=true}
  if(terrFrame&&terrainInside(c,terrFrame,1.08)&&!terrError){$('terrStatus').textContent='TEST · '+(terrFrame.factor===1?'BASE':'MAX'+terrFrame.factor)+' · '+terrFrame.complete_pct.toFixed(1)+'% buffered coverage · datum unverified';return}
  if(terrBusy)return;
  terrBusy=true;terrRequests++;let gen=terrGeneration,span=R/c.scale*TERR_PAD,r=range;
  $('terrStatus').textContent='Loading terrain · TEST';
  fetch('/terrain/'+c.wx+'/'+c.wy+'/'+span+'/'+r,{signal:AbortSignal.timeout(10000)}).then(q=>{if(!q.ok)throw Error('Terrain HTTP '+q.status);return q.json()}).then(d=>{
-  if(gen!==terrGeneration||!terrOn||range!==r)return;
+  if(gen!==terrGeneration||!terrainNeed()||range!==r)return;
   if(d.error)throw Error(d.error);
   let f=terrainDecode(d);if(!terrainInside(camera(),f))return;
   terrFrame=f;terrError='';terrAccepted++;
-  let a=terrainAltitude();if(a!==null)terrainColour(f,a);
+  let a=terrainAltitude();if(a!==null&&terrOn)terrainColour(f,a);if(vsdActive())updateVsd(camera(),performance.now());
  }).catch(e=>{if(gen===terrGeneration){terrError=e.message;terrFrame=null;terrFailed++;$('terrStatus').textContent='Unavailable · '+terrError}}).finally(()=>{terrBusy=false;dirty=true});
 }
 function drawTerrain(c,now){
@@ -2593,9 +2595,87 @@ function drawTerrain(c,now){
  let f=terrFrame,w=2*f.span*c.scale,x=(f.cx-c.wx-f.span)*c.scale,y=(f.cy-c.wy-f.span)*c.scale;
  ctx.imageSmoothingEnabled=false;ctx.drawImage(f.cn,x,y,w,w);
 }
+// VSD uses the existing, north-up terrain max grid. No additional provider or network request.
+let vsdCache=null;
+function vsdActive(){return displayMode==='ARC'&&$('vsdEnabled').checked}
+function applyVsdLayout(){CY=displayMode==='ARC'?(vsdActive()?1070:1440):1010;R=displayMode==='ARC'?(vsdActive()?720:1040):700;vsdCache=null}
+$('vsdEnabled').onchange=()=>{applyVsdLayout();terrNext=0;changed()};
+for(const id of ['vsdDirection','vsdWidth'])$(id).onchange=()=>{vsdCache=null;terrNext=0;dirty=true};
+function vsdBearing(){
+ if(live&&!liveFresh())return null;
+ if($('vsdDirection').value==='HDG')return live?trueHeading:heading;
+ return live?(speed>4&&Number.isFinite(track)?track:null):heading;
+}
+// Conservative bounding rectangle per projected segment, expanded by requested corridor.
+// Each included grid cell contributes its maximum and unknown flag; diagonal envelopes may include extra terrain.
+function vsdBins(f,c,bearing,nm,half,bins=64){
+ const n=f.size,cell=2*f.span/n;
+ const result=[];
+ for(let i=0;i<bins;i++){
+  const a=projectedWorld(c.wx,c.wy,bearing,nm*i/bins),b=projectedWorld(c.wx,c.wy,bearing,nm*(i+1)/bins);
+  if(!a||!b){result.push({max:null,unknown:true});continue}
+  const maxLat=Math.max(Math.abs(coordinates(...a)[1]),Math.abs(coordinates(...b)[1]));
+  const pad=half/(21600*Math.max(.15,Math.cos(maxLat*Math.PI/180)));
+  let x0=Math.floor((Math.min(a[0],b[0])-pad-(f.cx-f.span))/cell),x1=Math.floor((Math.max(a[0],b[0])+pad-(f.cx-f.span))/cell);
+  let y0=Math.floor((Math.min(a[1],b[1])-pad-(f.cy-f.span))/cell),y1=Math.floor((Math.max(a[1],b[1])+pad-(f.cy-f.span))/cell);
+  let unknown=x0<0||y0<0||x1>=n||y1>=n,max=null;
+  for(let y=Math.max(0,y0);y<=Math.min(n-1,y1);y++)for(let x=Math.max(0,x0);x<=Math.min(n-1,x1);x++){
+   let k=y*n+x,z=f.v[k];if(f.bad[k]||z===-32768)unknown=true;
+   if(z!==-32768)max=max===null?z:Math.max(z,max);
+  }
+  result.push({max,unknown:unknown||max===null});
+ }
+ return result;
+}
+function updateVsd(c,now){
+ const b=vsdBearing();
+ if(!vsdActive()||b===null||!terrainInside(c,terrFrame)||terrainReason()||terrError){vsdCache=null;return}
+ vsdCache={frame:terrFrame,wx:c.wx,wy:c.wy,bearing:b,range,half:Number($('vsdWidth').value),direction:$('vsdDirection').value,time:now,bins:vsdBins(terrFrame,c,b,range,Number($('vsdWidth').value))};
+}
+function vsdCurrent(c,now){
+ const b=vsdBearing(),v=vsdCache;
+ return v&&v.frame===terrFrame&&!terrainReason()&&!terrError&&terrainInside(c,terrFrame)&&b!==null&&v.range===range&&v.direction===$('vsdDirection').value&&v.half===Number($('vsdWidth').value)&&Math.abs(wrap(b-v.bearing+180,360)-180)<3&&Math.hypot(c.wx-v.wx,c.wy-v.wy)*21600*Math.max(.15,Math.cos(lat*Math.PI/180))<Math.max(.025,range/128)&&now-v.time<1500?v:null;
+}
+function drawVsd(c,now){
+ const x=75,y=1190,w=1680,h=570,l=245,r=1705,t=1308,bot=1665;
+ const v=vsdCurrent(c,now),alt=terrainAltitude(),b=vsdBearing();
+ ctx.save();ctx.fillStyle=mode==='night'?'#0a151a':'#12232d';ctx.fillRect(x,y,w,h);ctx.strokeStyle='#344956';ctx.lineWidth=3;ctx.strokeRect(x,y,w,h);
+ typeText('hdr.mode','VSD · '+$('vsdDirection').value+(b===null?'':' '+String(Math.round(b)%360).padStart(3,'0')+'°T'),x+24,y+45,'#80dfea');
+ typeMandatory.push('VSD · DATUM UNVERIFIED');typeText('terr.status','DATUM UNVERIFIED',x+w-24,y+35,'#ffca76');
+ const reason=terrainReason()||(b===null?'DIRECTION UNAVAILABLE':terrError?'TERRAIN READ ERROR':!v?'LOADING PROFILE':null);
+ $('vsdStatus').textContent=reason||v.bins.filter(a=>!a.unknown).length+'/'+v.bins.length+' complete segments · grid MAX'+v.frame.factor+' · no alerts';
+ if(reason||alt===null){
+  typeMandatory.push(reason||'ALTITUDE UNAVAILABLE');typeText('sys.crit',reason||'ALTITUDE UNAVAILABLE',x+w/2,y+h/2,'#ffca76');ctx.restore();return;
+ }
+ const ft=v.bins.map(a=>a.max===null?null:a.max*3.280839895);
+ const valid=ft.filter(Number.isFinite),vs=live?telemetry?.vs_fpm:0;
+ // TRK and fresh in-flight telemetry only. Extrapolate for no more than 90 seconds.
+ const horizon=v.direction==='TRK'&&live&&liveFresh()&&!telemetry?.ground&&speed>4&&Number.isFinite(vs)?Math.min(range,speed*90/3600):0;
+ const endAlt=alt+(horizon?vs*horizon/speed*60:0);
+ const lo=Math.min(alt,endAlt,...valid),hi=Math.max(alt,endAlt,...valid),step=[500,1000,2000,5000,10000,20000,50000].find(s=>(hi-lo+1000)/s<=3)||100000;
+ const low=Math.floor((lo-250)/step)*step,high=Math.max(low+step*3,Math.ceil((hi+250)/step)*step);
+ const py=z=>bot-(z-low)/(high-low)*(bot-t);
+ ctx.save();ctx.beginPath();ctx.rect(l,t,r-l,bot-t);ctx.clip();
+ for(let i=0;i<v.bins.length;i++){
+  const a=v.bins[i],xx=l+(r-l)*i/v.bins.length,ww=(r-l)/v.bins.length;
+  if(ft[i]!==null){ctx.fillStyle=mode==='night'?'#626c58':'#89846b';ctx.fillRect(xx,py(ft[i]),ww+.5,bot-py(ft[i]))}
+  if(a.unknown){ctx.fillStyle='rgba(125,140,145,.24)';ctx.fillRect(xx,t,ww,bot-t);ctx.strokeStyle='#82939a';ctx.lineWidth=1;for(let yy=t;yy<bot;yy+=24){ctx.beginPath();ctx.moveTo(xx,yy);ctx.lineTo(xx+ww,yy+ww);ctx.stroke()}}
+ }
+ ctx.strokeStyle='#bcc9ca';ctx.lineWidth=2;ctx.setLineDash([10,8]);ctx.beginPath();ctx.moveTo(l,py(alt));ctx.lineTo(r,py(alt));ctx.stroke();
+ if(horizon){ctx.strokeStyle='#6ce9f7';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(l,py(alt));ctx.lineTo(l+(r-l)*horizon/range,py(endAlt));ctx.stroke()}
+ ctx.restore();
+ ctx.strokeStyle='#647983';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(l,t);ctx.lineTo(l,bot);ctx.lineTo(r,bot);ctx.stroke();
+ for(let i=0;i<=3;i++){const z=low+(high-low)*i/3,yy=py(z);typeText('diag.sec',String(Math.round(z)),l-12,yy,'#b9d0d8',null,'right','middle')}
+ for(let i=0;i<=4;i++){const d=range*i/4;typeText('nav.vert',String(d),l+(r-l)*i/4,bot+37,'#c1d2d7')}
+ typeText('diag.sec','FT MSL*',x+20,t-18,'#b9ccd3');
+ typeText('diag.sec','NM AHEAD · ±'+v.half+' NM · '+(horizon?'90s TREND':'LEVEL REF'),l,bot+70,'#9edce5');
+ ctx.strokeStyle='#fff';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(l-18,py(alt));ctx.lineTo(l+26,py(alt));ctx.lineTo(l+38,py(alt)-15);ctx.moveTo(l-3,py(alt)-15);ctx.lineTo(l-3,py(alt)+15);ctx.stroke();
+ ctx.restore();
+}
+
 function drawTerrainStatus(now){
  if(!terrOn||!mapAllowed())return;
- let status=!terrainAllowed()?'UNAVAILABLE':terrError?'UNAVAILABLE':!terrainInside(camera(),terrFrame)||terrFrame.painted===null||Math.abs(terrainAltitude()-terrFrame.painted)>100?'LOADING':terrFrame.complete_pct<100?'PARTIAL':'TEST';
+ let status=terrainReason()|| (terrError?'READ ERROR':!terrainInside(camera(),terrFrame)||terrFrame.painted===null||Math.abs(terrainAltitude()-terrFrame.painted)>100?'LOADING':terrFrame.complete_pct<100?'PARTIAL':'TEST');
  ctx.save();typeStatus('terr.status','TERR '+status+' · DATUM UNVERIFIED',W-75,298,'#ffca76','#15212a');ctx.restore();
 }
 
@@ -2662,6 +2742,7 @@ function draw(now){
   let message=!liveFresh()?(hasPosition?'TELEMETRY STALE · MAP FROZEN':'WAITING FOR X-PLANE'):nav?.power===0?'AVIONICS OFF':nav?.heading===null?'MAG HDG UNAVAILABLE · TRUE REFERENCE':variation===null?'MAG VAR UNAVAILABLE · TRUE REFERENCE':'AVIONICS POWER UNKNOWN';
   ctx.fillStyle='#0b171e';ctx.fillRect(150,208,W-300,58);typeStatus('sys.crit',message,W/2,248,'#ffc36b')
  }
+ if(vsdActive())drawVsd(c,now);
  drawStatus(c,p,rows,missing);
  drawTerrainStatus(now);
  if(tfcOn&&mapAllowed()){
@@ -2710,7 +2791,7 @@ function drawNav(c){
    if(n.direction){let [x,y]=rot(72,285);typeMandatory.push(n.direction);typeText('nav.direction',n.direction,x,y,col,'#142630')}
   }
  }
- let vx=1770,vy=1010;ctx.strokeStyle='#6b8691';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(vx,vy-300);ctx.lineTo(vx,vy+300);ctx.stroke();
+ let vx=1770,vy=vsdActive()?750:1010;ctx.strokeStyle='#6b8691';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(vx,vy-300);ctx.lineTo(vx,vy+300);ctx.stroke();
  typeText('nav.vert','VERT',vx,vy-350,'#9db3c0');
  for(let i=-2;i<=2;i++){ctx.beginPath();ctx.arc(vx,vy+i*120,12,0,2*Math.PI);ctx.stroke()}
  if(n.vertical&&n.vdi!==null){let yy=vy+clamp(n.vdi,-2.5,2.5)*120;ctx.beginPath();ctx.moveTo(vx-26,yy);ctx.lineTo(vx,yy-26);ctx.lineTo(vx+26,yy);ctx.lineTo(vx,yy+26);ctx.closePath();ctx.fillStyle=n.gps?'#ff78d8':'#6eec9e';ctx.fill()}
@@ -2754,8 +2835,8 @@ function finishRecording(now){
  let r=record;record=null;$('record').disabled=false;
  let p=r.paints.map(x=>x.cpu_ms).sort((a,b)=>a-b);let sum=p.reduce((a,b)=>a+b,0);
  const duration=(now-r.start)/1000;
- const out={version:'0.7.3',data_sources:dataSources,terrain:terrainDiagnostics(),scope:'External browser Canvas CPU submission only; not GPU execution or X-Plane performance; telemetry '+(live?'enabled':'demo'),started_utc:r.started_utc,test_note:r.note,initial:r.initial,final:recordState(),target_hz:50,elapsed_seconds:duration,raf_callbacks:r.frames.length,paints:r.paints.length,actual_paint_hz:r.paints.length/duration,paint_cpu_mean_ms:p.length?sum/p.length:null,paint_cpu_p95_ms:p.length?p[Math.floor(.95*(p.length-1))]:null,paint_cpu_max_ms:p.length?p[p.length-1]:null,max_missing_visible:r.paints.length?Math.max(...r.paints.map(x=>x.missing)):null,tile_requests:r.fetch_started,tile_completions:r.tile_events.filter(x=>x.status==='ok').length,tile_errors:r.tile_events.filter(x=>x.status==='error').length,tile_request_events:r.requests,overlay_request_events:r.overlay_requests,overlay_tile_events:r.overlay_events,xnav_request_events:r.xnav_requests,xnav_tile_events:r.xnav_events,typography_callbacks:r.typeCallbacks||[],raw_frame_times_ms:r.frames,raw_paints:r.paints,tile_events:r.tile_events};
- const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));link.download='EHSI_Performance_v0.7.3_'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+ const out={version:'0.7.4',data_sources:dataSources,terrain:terrainDiagnostics(),scope:'External browser Canvas CPU submission only; not GPU execution or X-Plane performance; telemetry '+(live?'enabled':'demo'),started_utc:r.started_utc,test_note:r.note,initial:r.initial,final:recordState(),target_hz:50,elapsed_seconds:duration,raf_callbacks:r.frames.length,paints:r.paints.length,actual_paint_hz:r.paints.length/duration,paint_cpu_mean_ms:p.length?sum/p.length:null,paint_cpu_p95_ms:p.length?p[Math.floor(.95*(p.length-1))]:null,paint_cpu_max_ms:p.length?p[p.length-1]:null,max_missing_visible:r.paints.length?Math.max(...r.paints.map(x=>x.missing)):null,tile_requests:r.fetch_started,tile_completions:r.tile_events.filter(x=>x.status==='ok').length,tile_errors:r.tile_events.filter(x=>x.status==='error').length,tile_request_events:r.requests,overlay_request_events:r.overlay_requests,overlay_tile_events:r.overlay_events,xnav_request_events:r.xnav_requests,xnav_tile_events:r.xnav_events,typography_callbacks:r.typeCallbacks||[],raw_frame_times_ms:r.frames,raw_paints:r.paints,tile_events:r.tile_events};
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));link.download='EHSI_Performance_v0.7.4_'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
  $('recording').textContent='Recorded '+r.paints.length+' paints; JSON downloaded.';
 }
 let nextTileCheck=0;
