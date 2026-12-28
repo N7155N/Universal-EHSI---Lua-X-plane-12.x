@@ -4,7 +4,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 import data_sources as d
-p=Path(__file__).with_name("Universal_GA_EHSI_v0.7.4_External.py")
+p=Path(__file__).with_name("Universal_GA_EHSI_v0.7.5_External.py")
 spec=importlib.util.spec_from_file_location("ehsi",p);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 class SourceModes(unittest.TestCase):
     def test_native_never_touches_external_providers(self):

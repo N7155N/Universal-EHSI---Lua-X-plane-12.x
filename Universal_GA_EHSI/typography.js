@@ -1,5 +1,5 @@
 /* EHSI v0.7.2 frozen typography tokens. Logical coordinates, no data acquisition. */
-const TYPE_MIN_WIDTH=640, TYPE_BUFFER_LIMIT=256*1024*1024;
+const TYPE_MIN_WIDTH=400, TYPE_FULL_WIDTH=640, TYPE_BUFFER_LIMIT=256*1024*1024;
 const TYPE_FAMILY='"Segoe UI", Arial, sans-serif';
 const TYPE_TOKENS=Object.freeze(Object.fromEntries(Object.entries({
  'air.class':[23,11,700,5,'center','middle'], 'air.lim':[23,10,700,5,'center','middle'],
@@ -16,7 +16,9 @@ const TYPE_TOKENS=Object.freeze(Object.fromEntries(Object.entries({
  'nav.vert':[28,10,400,0,'center','alphabetic'], 'nav.vertflag':[28,11,400,0,'center','alphabetic'],
  'val.caption':[28,10,400,0,'left','alphabetic'], 'val.readout':[46,13,400,0,'left','alphabetic',true],
  'diag.sec':[22,9,400,0,'left','alphabetic',true],
- 'terr.elev':[24,11,700,5,'left','middle']
+ 'terr.elev':[24,11,700,5,'left','middle'],
+ 'vsd.title':[36,11,600,0,'left','alphabetic'], 'vsd.warning':[31,11,700,0,'right','middle',true],
+ 'vsd.axis':[30,10,500,0,'left','alphabetic'], 'vsd.tick':[33,10,500,0,'center','alphabetic']
 }).map(([id,a])=>[id,Object.freeze({base:a[0],floor:a[1],family:TYPE_FAMILY,weight:a[2],
  halo:a[3],align:a[4],baseline:a[5],volatile:!!a[6]})])));
 class TypeLRU {
@@ -72,7 +74,10 @@ function typeStyle(id,align,baseline){
  const t=TYPE_TOKENS[id];if(!t)throw Error('Unknown typography token '+id);
  let a=align||t.align,b=baseline||t.baseline,k=id+'|'+a+'|'+b;
  let v=typeStyles.get(k);if(v)return v;
- let size=Math.max(t.base,t.floor/typeScale);
+ const compact=typeCssWidth<TYPE_FULL_WIDTH;
+ const critical=['hdg.primary','val.readout','val.range','sys.crit','trf.status','wx.status','terr.status','vsd.warning','nav.vertflag'].includes(id);
+ const floor=compact?Math.max(critical?9:7,Math.ceil(t.floor*(critical?.78:.72))):t.floor;
+ let size=Math.max(t.base,floor/typeScale);
  v={...t,align:a,baseline:b,size,halo:t.halo*size/t.base,font:t.weight+' '+size+'px '+t.family,id};typeStyles.set(k,v);return v;
 }
 function typeSet(c,s){c.font=s.font;c.textAlign=s.align;c.textBaseline=s.baseline}
@@ -124,7 +129,7 @@ function typeEnd(){
  const gate=$('typeGate'),sizeBad=typeCssWidth+0.1<TYPE_MIN_WIDTH,fail=sizeBad||typeBudgetGate||typeIssues.length>0;
  // A normal-size face is never covered. Unsupported size or unplaceable mandatory text
  // explicitly invalidates full-face mode; retain the mandatory strings in the gate.
- const text=fail?[(sizeBad?'DISPLAY TOO SMALL — ENLARGE TO 640 CSS PX':typeBudgetGate?'DISPLAY RESOLUTION EXCEEDS BUFFER BUDGET':'TYPOGRAPHY FIT FAILURE — ENLARGE DISPLAY'),...typeIssues,...typeMandatory].join('\n'):'';
+ const text=fail?[(sizeBad?'DISPLAY TOO SMALL — ENLARGE TO 400 CSS PX':typeBudgetGate?'DISPLAY RESOLUTION EXCEEDS BUFFER BUDGET':'TYPOGRAPHY FIT FAILURE — ENLARGE DISPLAY'),...typeIssues,...typeMandatory].join('\n'):'';
  if(gate.textContent!==text)gate.textContent=text;if(gate.hidden===fail)gate.hidden=!fail;
 }
 function typeReserve(b,msg){if(b[0]<0||b[1]<0||b[2]>W||b[3]>H||typeStatusBoxes.some(a=>overlapLabel(a,b)))typeFault('Unfitted status: '+msg);typeStatusBoxes.push(b)}
@@ -139,7 +144,7 @@ function typeStatus(id,msg,x,y,color,bg=null,align=null){
  typePaint(q,x,y,color);typeCpu+=Math.max(0,performance.now()-start-(typeCpu-before));
 }
 function typeDiagnostics(){return {css:[typeCssWidth,typeCssHeight],physical:typeBacking.slice(),raster:typeRaster.slice(),dpr:typeDpr,logical_scale:typeScale,
- supported:typeCssWidth+.1>=TYPE_MIN_WIDTH&&!typeBudgetGate&&!typeIssues.length,min_css_width:TYPE_MIN_WIDTH,buffer_budget_bytes:TYPE_BUFFER_LIMIT,
+ supported:typeCssWidth+.1>=TYPE_MIN_WIDTH&&!typeBudgetGate&&!typeIssues.length,min_css_width:TYPE_MIN_WIDTH,compact:typeCssWidth<TYPE_FULL_WIDTH,buffer_budget_bytes:TYPE_BUFFER_LIMIT,
  raw_surface_bytes:(7*typeBacking[0]*typeBacking[1]+3*typeRaster[0]*typeRaster[1])*4,
  resize_generation:typeGeneration,resize_age_ms:performance.now()-typeResizeAt,
  stable:typeStable.stats(),volatile:typeVolatile.stats(),metric_fallbacks:typeMetricFallbacks,draw_count:typeDrawCount,

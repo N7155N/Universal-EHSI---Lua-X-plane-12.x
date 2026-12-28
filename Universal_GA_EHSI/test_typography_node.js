@@ -1,15 +1,16 @@
 // Synthetic execution of real embedded renderer with a fake Canvas/DOM, not a browser/DPI measurement.
 'use strict';
 const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
-const root=__dirname,src=fs.readFileSync(path.join(root,'Universal_GA_EHSI_v0.7.4_External.py'),'utf8');
+const root=__dirname,src=fs.readFileSync(path.join(root,'Universal_GA_EHSI_v0.7.5_External.py'),'utf8');
 const html=src.split("HTML = r'''")[1].split("'''")[0].replace('/* TYPOGRAPHY_HELPER */',fs.readFileSync(path.join(root,'typography.js'),'utf8'));
 const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]);
+const realMetrics=process.env.EHSI_REAL_FONT_METRICS==='1'?require('@napi-rs/canvas').createCanvas(1,1).getContext('2d'):null;
 let viewport={width:768,height:800},drawn=[],transforms=[],writes=0,clock=10000;
 function fakeContext(){
  const c={font:'400 30px Arial',textAlign:'left',textBaseline:'alphabetic',fillStyle:'white',strokeStyle:'black',lineWidth:1,lineJoin:'miter',_stack:[]};
  c.save=()=>c._stack.push(Object.fromEntries(['font','textAlign','textBaseline','fillStyle','strokeStyle','lineWidth','lineJoin'].map(k=>[k,c[k]])));
  c.restore=()=>Object.assign(c,c._stack.pop()||{});
- c.measureText=t=>{let size=Number(c.font.match(/([\d.]+)px/)?.[1]||30),w=String(t).length*size*.51;
+ c.measureText=t=>{if(realMetrics){realMetrics.font=c.font;realMetrics.textAlign=c.textAlign;realMetrics.textBaseline=c.textBaseline;return realMetrics.measureText(String(t))}let size=Number(c.font.match(/([\d.]+)px/)?.[1]||30),w=String(t).length*size*.51;
  return {width:w,actualBoundingBoxLeft:c.textAlign==='center'?w/2:c.textAlign==='right'?w:0,actualBoundingBoxRight:c.textAlign==='center'?w/2:c.textAlign==='right'?0:w,actualBoundingBoxAscent:size*(c.textBaseline==='middle'?.41:.78),actualBoundingBoxDescent:size*(c.textBaseline==='middle'?.41:.19)}};
  c.fillText=(t,x,y)=>drawn.push({t,x,y,font:c.font,align:c.textAlign,baseline:c.textBaseline});
  c.strokeText=()=>{};c.setTransform=(...a)=>transforms.push(a);
@@ -85,7 +86,7 @@ pass('endurance recorder percentile and bounded storage',`
  typePerfStart(900);typePerfPaint(performance.now(),12);assert.equal(typePerf.paint.length,1);typePerfCallback(performance.now(),14);assert.equal(typePerf.callbacks.length,1);typePerf=null;
  `);
 pass('VSD grid peaks, unknown bins, range and Native gate',`
- live=false;hasPosition=true;dataSources={terrain_available:true};$('vsdEnabled').checked=true;$('vsdDirection').value='TRK';$('vsdWidth').value='0.5';range=20;plotMode('ARC');assert.equal(CY,1070);assert.equal(R,720);
+ live=false;hasPosition=true;dataSources={terrain_available:true};$('vsdEnabled').checked=true;$('vsdDirection').value='TRK';$('vsdWidth').value='0.5';range=20;plotMode('ARC');assert.equal(CY,1070);assert.equal(R,760);
  let c=camera(),span=R/c.scale*1.2;terrFrame={cx:c.wx,cy:c.wy,span,range_nm:range,size:64,v:new Int16Array(4096).fill(100),bad:new Uint8Array(4096),factor:9};
  let bins=vsdBins(terrFrame,c,heading,range,.5);assert.equal(bins.length,64);assert(bins.every(a=>a.max===100&&!a.unknown));
  terrFrame.v.fill(900);terrFrame.bad.fill(1);bins=vsdBins(terrFrame,c,heading,range,.5);assert(bins.every(a=>a.max===900&&a.unknown));
@@ -95,4 +96,25 @@ pass('VSD grid peaks, unknown bins, range and Native gate',`
  $('vsdEnabled').checked=false;applyVsdLayout();assert.equal(CY,1440);assert.equal(R,1040);plotMode('MAP');assert.equal(R,700);assert(!vsdActive());
  assert.equal(wxOpacity,.85);assert(TERR_RANGES.includes(160)&&!TERR_RANGES.includes(320));
  `);
+pass('weather palette and explicit, separate unobserved coverage mask',`
+ function fixture(p,missing=false){let rows=[];for(let y=-6;y<=6;y++)for(let x=-6;x<=6;x++)if(!missing||Math.abs(x)>1)rows.push([x/60,y/60,p,1]);return wxBuildRaster({rows,cx:.5,cy:.5,span:.00023,n:64,maxAge:85})}
+ let dry=fixture(0),wet=fixture(.36),gap=fixture(.2,true);const k=(32*64+32)*4;
+ assert.equal(dry.pixels[k+3],0);assert.equal(dry.coverageMask[k+3],0);
+ assert.equal(wet.pixels[k+3],255);assert.deepEqual(Array.from(wet.pixels.slice(k,k+3)),[241,213,36]);assert.equal(wet.coverageMask[k+3],0);
+ assert.equal(gap.pixels[k+3],0);assert(gap.coverageMask[k+3]>=210);assert(gap.coverage<wet.coverage);
+ `);
+viewport={width:400,height:400*25/24};window.devicePixelRatio=1.5;
+pass('compact 400 CSS px canvas with VSD and terrain warnings',`{
+ live=false;hasPosition=true;dataSources={terrain_available:true};$('vsdEnabled').checked=true;$('vsdDirection').value='TRK';$('vsdWidth').value='0.5';range=40;plotMode('ARC');tfcOn=true;setTerrain(true);
+ let c=camera(),span=R/c.scale*1.2;terrFrame={cx:c.wx,cy:c.wy,span,range_nm:range,size:64,v:new Int16Array(4096).fill(100),bad:new Uint8Array(4096),factor:27,painted:6000,complete_pct:100};
+ typeMarkResize();updateVsd(c,performance.now());draw(performance.now());assert.equal(typeCssWidth,400);assert(typeDiagnostics().compact);assert.equal(canvas.width,600);assert.equal(typeIssues.length,0,JSON.stringify(typeIssues));assert($('typeGate').hidden,$('typeGate').textContent);
+ assert(typeStyle('hdg.primary').size*typeScale>=15);assert(typeStyle('val.readout').size*typeScale>=11);
+ for(const m of ['MAP','HSI','ARC']){plotMode(m);draw(performance.now());assert($('typeGate').hidden,$('typeGate').textContent)}
+ }`);
+pass('compact live CDI, weather no scan and VSD coexist',`{
+ live=true;hasPosition=true;telemetry={fresh:true,age_ms:0,ground:0,alt_ft:6000,vs_fpm:400};latestReceipt=performance.now();variation=2;trueHeading=313;heading=311;track=312;speed=120;
+ nav={power:1,heading:311,source:'GPS1',bug:55,course:313,gps:true,lateral:true,cdi:.4,direction:'TO',vertical:false,vdi:null,gs_flag:false,dme:57.9,course_kind:'OBS',nav_reference:313};numericNav=nav;
+ setTerrain(false);wxOn=true;wxRaster=null;plotMode('ARC');let c=camera(),span=R/c.scale*1.2;terrFrame={cx:c.wx,cy:c.wy,span,range_nm:range,size:64,v:new Int16Array(4096).fill(250),bad:new Uint8Array(4096),factor:27};updateVsd(c,performance.now());draw(performance.now());
+ assert.equal(typeIssues.length,0,JSON.stringify(typeIssues));assert($('typeGate').hidden,$('typeGate').textContent);assert(drawn.some(a=>a.t==='WX NO SCAN'));
+ }`);
 console.log('SYNTHETIC RENDERER TESTS PASSED — fake DOM/Canvas; no WebView performance claims');

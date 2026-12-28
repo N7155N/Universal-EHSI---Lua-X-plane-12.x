@@ -2,7 +2,7 @@
 from pathlib import Path
 import ast, argparse, hashlib, json, re, shutil, subprocess, tempfile
 ROOT=Path(__file__).resolve().parent
-SOURCE=ROOT/'Universal_GA_EHSI_v0.7.4_External.py'
+SOURCE=ROOT/'Universal_GA_EHSI_v0.7.5_External.py'
 FROZEN_TERRAIN={
  'terrain_engine.py':'977452cebaa8224faf63b649dfb3201d09177d6c73aeca462fd8e769a19a4054',
  'terrain_worker.py':'0f3f763a30b82c59eb6f5f026de371e86a3071bf0923e8a15cc36b9a6fd6c653',
@@ -20,17 +20,17 @@ def test(require_node=False,parent=None):
  ids=set(re.findall(r"'([\w.]+)'\s*:\s*\[\d+",helper))
  used=set(re.findall(r"type(?:Text|Measure|Status)\('([\w.]+)'",html))
  assert used<=ids,used-ids
- assert len(ids)==28,ids
+ assert len(ids)==32,ids
  for name,digest in FROZEN_TERRAIN.items():assert sha(ROOT/name)==digest,name
  assert "alerts:false" in html and "default=8768" in source and re.search(r"TELEMETRY_PORT\s*=\s*49103",source)
  assert "if(!terrOn&&wxOn)$('wx').click();setTerrain(!terrOn)" in html
  assert "const TERR_RANGES=[5,10,20,40,80,160]" in html
  print('PASS: Python syntax, centralized token calls, frozen terrain hashes, alert and port invariants')
- if parent:raise ValueError("Parent-diff check was specific to v0.7.2; use v0.7.4 source-boundary checks.")
- manifest=ROOT/'Universal_GA_EHSI_Manifest_v0.7.4.json'
+ if parent:raise ValueError("Parent-diff check was specific to v0.7.2; use v0.7.5 source-boundary checks.")
+ manifest=ROOT/'Universal_GA_EHSI_Manifest_v0.7.5.json'
  if manifest.exists():
   data=json.loads(manifest.read_text(encoding='utf-8'))
-  assert data['version']=='0.7.4' and data['alerts'] is False
+  assert data['version']=='0.7.5' and data['alerts'] is False
   for name,info in data['files'].items():
    p=ROOT/name;assert p.parent==ROOT and p.stat().st_size==info['bytes'] and sha(p)==info['sha256'],name
   print('PASS: package payload manifest')

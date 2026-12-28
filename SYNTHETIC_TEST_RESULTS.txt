@@ -1,12 +1,15 @@
-v0.7.4 test build
-PASS — Python compilation; Native/Hybrid isolation and preference fixtures (3).
-PASS — in-memory terrain grid tests (7), including 160 NM MAX81, peaks, voids,
-       seam/corner maxima, negative values, missing runtime and unsupported range.
-PASS — embedded JS syntax, existing typography/port/alert invariants,
-       mock canvas renderer and new VSD profile tests: maxima, unknown flags,
-       direction/layout, Native denial, default weather opacity and ranges.
-GeoTIFF/SQLite production-like raster fixture not run: rasterio unavailable
-in this environment. Included Windows self-test can run with importer runtime.
-No actual Windows/WebView, live X-Plane, local Sonny data or datum audit results.
-No alerts enabled. 160 NM runtime performance not verified on local database.
-PASS — read-only datum metadata audit with synthetic SQLite; actual point sample audit pending.
+v0.7.5 test build — validation summary
+PASS: Python/embedded JS compilation; unchanged terrain engine and grid hash
+      boundaries; original source mode tests (3); terrain grid tests (7).
+PASS: window geometry fixtures (3): 500 x 521 minimum, saved smaller sizes,
+      negative monitor origin and missing monitor list.
+PASS: fake DOM/Canvas renderer regression incl. 400 CSS px compact mode,
+      1.5 DPR, existing modes, VSD and live CDI/NO SCAN fixtures, gate recovery,
+      token placement and memory guard.
+PASS: separate weather coverage mask fixture (observed dry, wet, missing),
+      palette, VSD maxima and unknown flags, layer/source isolation.
+PASS: optional native Canvas font-metric rerun (Linux fallback fonts; not Windows).
+Headless browser launch attempted: installed Chromium wrapper lacks executable;
+no actual DOM/layout or Windows/WebView DPI/drag test claimed.
+Actual X-Plane, GeoTIFF raster fixture (rasterio missing), local datum and
+live weather scan validation pending. No predictive alerts enabled.
