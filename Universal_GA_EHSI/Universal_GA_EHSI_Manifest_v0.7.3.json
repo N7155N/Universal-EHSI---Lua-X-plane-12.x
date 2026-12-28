@@ -1,0 +1,87 @@
+{
+  "project": "Universal_GA_EHSI",
+  "version": "0.7.3",
+  "base_version": "0.7.2",
+  "base_python_sha256": "e5f1b59fa357a1da173c3eb63addf7eec8f469a2131df8ac697905627ceb3268",
+  "frozen_v069_python_sha256": "17a465a1ae6cdc23690165e0db0ff2394bafa5289db1343cbafe7ebe915ae24d",
+  "alerts": false,
+  "status": "SOURCE_MODE_ADAPTATION_WINDOWS_VALIDATION_PENDING",
+  "files": {
+    "Choose_Data_Mode.cmd": {
+      "bytes": 90,
+      "sha256": "0f3fb456f7b1505b550c5e17fc365fd26fcce902b716eae33b6df8d9e8a0ad7b"
+    },
+    "FROZEN_DATA_SOURCE_ALLOCATION_v1.0.md": {
+      "bytes": 2364,
+      "sha256": "a0a88838720ce94bb54c63c670f30707894b754a1c5ca7b7c2a0b22b0a0111d5"
+    },
+    "FROZEN_TYPOGRAPHY_SCOPE_v0.7.2.md": {
+      "bytes": 5132,
+      "sha256": "3c5c4af26d213c1a4b65eeb8da81d12501b86d7f6174aa1a6842229871157cea"
+    },
+    "Start_EHSI_v0.7.3.cmd": {
+      "bytes": 1865,
+      "sha256": "e1650c33e6aab5a586c2f812c8d533a4271929c7f12bc27d6f2b5b4c3da384af"
+    },
+    "Universal_GA_EHSI_ReleaseNotes_v0.7.2.md": {
+      "bytes": 1548,
+      "sha256": "b5e371b7a51c72bb3c97ccbe6edcaa1a6d5166475f2ee04e458e6d626bf6f041"
+    },
+    "Universal_GA_EHSI_ReleaseNotes_v0.7.3.md": {
+      "bytes": 1078,
+      "sha256": "886c6910dce4daf23abfdad7dc65283b65f7ca10f0fcde870fe04a8b754ad9a3"
+    },
+    "Universal_GA_EHSI_v0.7.3_External.py": {
+      "bytes": 205226,
+      "sha256": "941d21381d57b6a3615f8cfda092d84d58b9f9574e12432ed1dab64ee2256533"
+    },
+    "WINDOWS_WEBVIEW_ACCEPTANCE_v0.7.2.md": {
+      "bytes": 4176,
+      "sha256": "6b34675f3087dc9a81ec3132671a1cdfc3266435650990223716cd92f1a9ede9"
+    },
+    "data_sources.py": {
+      "bytes": 8820,
+      "sha256": "cad60c39901abd6cf5cc14e49945c5a069d3a4d8a2f4b2141dfec9340d6452d8"
+    },
+    "terrain_client.py": {
+      "bytes": 2537,
+      "sha256": "44f60d2a6c195a7ccd7200a781b224f3b8524c33ca27c30c33722dd97f836031"
+    },
+    "terrain_engine.py": {
+      "bytes": 9598,
+      "sha256": "977452cebaa8224faf63b649dfb3201d09177d6c73aeca462fd8e769a19a4054"
+    },
+    "terrain_grid.py": {
+      "bytes": 3986,
+      "sha256": "898acbf96ee92c6d14bbeea456e389f2986b91b66bb9ab64a3da2ac3ce07e31f"
+    },
+    "terrain_worker.py": {
+      "bytes": 707,
+      "sha256": "0f3f763a30b82c59eb6f5f026de371e86a3071bf0923e8a15cc36b9a6fd6c653"
+    },
+    "test_source_modes.py": {
+      "bytes": 2358,
+      "sha256": "a7be0def7140e1e840cf9bdcd1541602f31b66c6f08b560f1918f6f1d886ac5f"
+    },
+    "test_terrain.py": {
+      "bytes": 3530,
+      "sha256": "7f6cdec28ab35260d9b612a23c8953a21c5f74bf336ecbef91b23cba4224153a"
+    },
+    "test_terrain_raster.py": {
+      "bytes": 3550,
+      "sha256": "3c53c4b8f70724b8a965037702d25b2458cf9604dbe297f31e8f553c74a44942"
+    },
+    "test_typography.py": {
+      "bytes": 3427,
+      "sha256": "75221c6c1dcfe9c1839d95b9ceb9868539b9ec46f0f069743547cf37ede3cc8b"
+    },
+    "test_typography_node.js": {
+      "bytes": 8024,
+      "sha256": "fc1839d413a4734d1348af93dc2dfc913992a28d882c5e9c68a195ce2be8d4f5"
+    },
+    "typography.js": {
+      "bytes": 15244,
+      "sha256": "a5ef73127d70083e1b1b29285c1932e084a54453fb25bc063001fc08a104c4ed"
+    }
+  }
+}

@@ -1,0 +1,2 @@
+# Preserve payload byte hashes, including Windows CMD line endings.
+* -text
