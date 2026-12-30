@@ -1,0 +1,175 @@
+{
+  "project": "Universal_GA_EHSI",
+  "version": "0.8.0",
+  "base_version": "0.7.9",
+  "base_commit": "49b32330b568f135dd9473dd8ca5334ad7efcf7e",
+  "base_python_sha256": "979bce4bf951656b253b76d627808eba359b841b807c4e72cd3e68b2ee8c3864",
+  "alerts": false,
+  "status": "COMMUNITY_BETA_1_LIVE_VALIDATION_PENDING",
+  "files": {
+    "Choose_Data_Mode.cmd": {
+      "bytes": 90,
+      "sha256": "f65cb5d11d5ed70d6e9f18fde342adf8068f2080c1183679f0959a06cabeadf7"
+    },
+    "FROZEN_DATA_SOURCE_ALLOCATION_v1.0.md": {
+      "bytes": 2364,
+      "sha256": "a0a88838720ce94bb54c63c670f30707894b754a1c5ca7b7c2a0b22b0a0111d5"
+    },
+    "FROZEN_TYPOGRAPHY_SCOPE_v0.7.2.md": {
+      "bytes": 5132,
+      "sha256": "3c5c4af26d213c1a4b65eeb8da81d12501b86d7f6174aa1a6842229871157cea"
+    },
+    "LICENSE": {
+      "bytes": 1070,
+      "sha256": "86512afb556fb0f8feb16531fc66269905d65d567e4497d3c2a737cea8e05ac4"
+    },
+    "Setup_OPERA_Runtime.cmd": {
+      "bytes": 873,
+      "sha256": "e7820cde34888420b1529a8852a9b5241e72b6713bc21e4e9400984208bf3c92"
+    },
+    "Start_EHSI_v0.8.0.cmd": {
+      "bytes": 2504,
+      "sha256": "6b478921c6978e9d1ef51e88b6e38a3bef664c66db2c8f70f119cabb3f3e4165"
+    },
+    "Terrain_Datum_Check.cmd": {
+      "bytes": 250,
+      "sha256": "9681f38cfa40c71d6fb57588192266bd362199733ce3d8b1ccf61df391ac7691"
+    },
+    "Terrain_Datum_Validation_v0.7.4.md": {
+      "bytes": 1954,
+      "sha256": "85bdf9e1a992acd6890ed8236c2f0bf7fb18c37548a68c219e909059795a6e6f"
+    },
+    "Universal_GA_EHSI_ReleaseNotes_v0.7.2.md": {
+      "bytes": 1548,
+      "sha256": "b5e371b7a51c72bb3c97ccbe6edcaa1a6d5166475f2ee04e458e6d626bf6f041"
+    },
+    "Universal_GA_EHSI_ReleaseNotes_v0.7.3.md": {
+      "bytes": 1078,
+      "sha256": "886c6910dce4daf23abfdad7dc65283b65f7ca10f0fcde870fe04a8b754ad9a3"
+    },
+    "Universal_GA_EHSI_ReleaseNotes_v0.7.4.md": {
+      "bytes": 1647,
+      "sha256": "1e19c4dd7b30289bb9e1a7edc9cc51810a1c30b2998ebd2024a59d8f0d5e7b45"
+    },
+    "Universal_GA_EHSI_ReleaseNotes_v0.7.5.md": {
+      "bytes": 1783,
+      "sha256": "a2729c388e8ecdfadf06f8d360fa07ee8f8cb7011219c4d6d8c0fed315c62d4f"
+    },
+    "Universal_GA_EHSI_ReleaseNotes_v0.7.6.md": {
+      "bytes": 3856,
+      "sha256": "c79aa5aa1d35eed3bb0432d090c4e17720fa0c2acdd851a49b111a3a94b11b6c"
+    },
+    "Universal_GA_EHSI_ReleaseNotes_v0.7.8.md": {
+      "bytes": 3061,
+      "sha256": "36c8480629cfceca5098ecb42e54310cf3cd9c77921a855afb62823d80914ab1"
+    },
+    "Universal_GA_EHSI_ReleaseNotes_v0.7.9.md": {
+      "bytes": 3148,
+      "sha256": "b607f13b13bec8ed420004057e124860e0d4261b8e8bd7205fdca8f960e4ea6a"
+    },
+    "Universal_GA_EHSI_ReleaseNotes_v0.8.0.md": {
+      "bytes": 918,
+      "sha256": "d025750db250dbeca7b5b2f8534d65b7eef4a7e8e5e2b9946e38a6c8fa1c4ed3"
+    },
+    "Universal_GA_EHSI_v0.8.0_External.py": {
+      "bytes": 227890,
+      "sha256": "606cbb902d3c2b6db55dc5245ba573a8acbe2883d6c924c4cf074c77b2eefb5b"
+    },
+    "WINDOWS_WEBVIEW_ACCEPTANCE_v0.7.2.md": {
+      "bytes": 4176,
+      "sha256": "6b34675f3087dc9a81ec3132671a1cdfc3266435650990223716cd92f1a9ede9"
+    },
+    "airbus_adapter.py": {
+      "bytes": 4808,
+      "sha256": "593d4cf9b46f1a69e567c64ee77c03110d8e8acda86138cfdc0f4cdf3bacf931"
+    },
+    "data_sources.py": {
+      "bytes": 8820,
+      "sha256": "cad60c39901abd6cf5cc14e49945c5a069d3a4d8a2f4b2141dfec9340d6452d8"
+    },
+    "fms_api.py": {
+      "bytes": 4837,
+      "sha256": "b49ac2298971cbbdb6cdb58aa2c3b3c8f3e9b1a33d26763b277d2a0fbde9be46"
+    },
+    "opera_client.py": {
+      "bytes": 2701,
+      "sha256": "36d8e21186e68cdefc872d26924ea16d04a7c09bd6abf4014bb226bdb0544366"
+    },
+    "opera_radar.py": {
+      "bytes": 10742,
+      "sha256": "0564102a90dba4b6bf2d24c7aff40ce6846d72ebe6578c829d539c7f9aa5385a"
+    },
+    "opera_worker.py": {
+      "bytes": 3140,
+      "sha256": "3edaaca2ce5600d8864074c515874ff857e079994dfb2585bbabd2861d96f628"
+    },
+    "requirements-opera.txt": {
+      "bytes": 96,
+      "sha256": "27ad71ef05571c824b03fb8ca71c9fc3bc85d5153064645a466c1c3e75871804"
+    },
+    "sigmet_client.py": {
+      "bytes": 5544,
+      "sha256": "8d11f9c8706bbcc68e2baf703ad81f35e9521c33458c800c03cc540b00a60d8d"
+    },
+    "terrain_client.py": {
+      "bytes": 2537,
+      "sha256": "44f60d2a6c195a7ccd7200a781b224f3b8524c33ca27c30c33722dd97f836031"
+    },
+    "terrain_datum_audit.py": {
+      "bytes": 3733,
+      "sha256": "36d5851984d2a763d9fdc688e8118469a5c221a5e244808a3d458ceb12b22548"
+    },
+    "terrain_engine.py": {
+      "bytes": 9598,
+      "sha256": "977452cebaa8224faf63b649dfb3201d09177d6c73aeca462fd8e769a19a4054"
+    },
+    "terrain_grid.py": {
+      "bytes": 3993,
+      "sha256": "ae9c7fc4066700fc524302830902b8fb61861f0dfaa9df942ba1c6070fae66b9"
+    },
+    "terrain_worker.py": {
+      "bytes": 707,
+      "sha256": "0f3f763a30b82c59eb6f5f026de371e86a3071bf0923e8a15cc36b9a6fd6c653"
+    },
+    "test_fms_opera.py": {
+      "bytes": 3331,
+      "sha256": "965a92a962f3b085f1f0780e7a77dd644976664e40740482e4bd3b64673a3dcd"
+    },
+    "test_opera_projection.py": {
+      "bytes": 1628,
+      "sha256": "d8a91a9de4a5ed3a6c6d646f79c8a67a36969ac9defe943acfdc44620532daf4"
+    },
+    "test_sigmet.py": {
+      "bytes": 3182,
+      "sha256": "d28d1f128354be7ddcc7dc4cc3f9ca1976fdcee5382e97cd612900e17531ec00"
+    },
+    "test_source_modes.py": {
+      "bytes": 2358,
+      "sha256": "e0481c8873ff139114ecd1e6c604e292b9af953d27dafb81bb28df7a35566d5c"
+    },
+    "test_terrain.py": {
+      "bytes": 3530,
+      "sha256": "37d4faf8459caaa1b7452deb9384831cf76a02a13c15b2db7fe1a9f1e9a79e45"
+    },
+    "test_terrain_raster.py": {
+      "bytes": 3554,
+      "sha256": "908b93bc40cd943d8c5c790db61843b51c83ba7b3f26e8c524b7d7995d5a9d40"
+    },
+    "test_typography.py": {
+      "bytes": 3431,
+      "sha256": "e42d0c08ca745faebb0ed46e43df153207b77de673b3324bf519bdf3a31cbd5b"
+    },
+    "test_typography_node.js": {
+      "bytes": 20550,
+      "sha256": "6d738bf3075663cad072b9cbfcf5ff9de0fd235ad92fbcb81b59473eac228d7b"
+    },
+    "test_window_geometry.py": {
+      "bytes": 867,
+      "sha256": "3682d3ccf8f6fa5f560ff683572d77545aed451aa8b2f4f2f431f6f3387f29ea"
+    },
+    "typography.js": {
+      "bytes": 15781,
+      "sha256": "4e0cf836ecb32bd91f4cfb39e42a822ed1544f4460886bcd91431c9586792000"
+    }
+  }
+}
