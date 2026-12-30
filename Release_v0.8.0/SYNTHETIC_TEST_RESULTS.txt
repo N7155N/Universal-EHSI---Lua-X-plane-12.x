@@ -1,0 +1,15 @@
+v0.8.0 — Community Beta 1; live acceptance pending
+PASS Python syntax, all manifest files, frozen terrain hashes/ports, and source
+     boundary checks. Unchanged providers, typography, license, OPERA runtime;
+     SIGMET client change limited to version in HTTP User-Agent.
+PASS 20 Python unittest cases: source modes (3), window geometry (3), terrain (7),
+     ToLiss/OPERA (3), SIGMET parsing/cache/route gate (4).
+PASS real pyproj/Pillow OPERA projection fixture (1; Python 3.13).
+PASS 22 Node fake DOM/Canvas checks: existing weather, SIGMET, FMS, VSD, sizing,
+     typography; mode transitions, forced headings and actual camera rotation,
+     orientation control lock, MAP North/Track restoration, VSD ground-track
+     independence and simulated restart with saved MAP preference.
+PASS installer side-by-side manifest verification and staging in Linux scratch.
+NOT RUN rasterio terrain fixture (dependency absent), HDF5 acquisition,
+        new online weather requests, Windows/WebView, X-Plane live and endurance.
+No API keys, raw third-party datasets or new Lua bridge bundled.
