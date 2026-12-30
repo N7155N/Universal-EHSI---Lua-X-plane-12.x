@@ -1,7 +1,7 @@
 // Synthetic execution of real embedded renderer with a fake Canvas/DOM, not a browser/DPI measurement.
 'use strict';
 const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
-const root=__dirname,src=fs.readFileSync(path.join(root,'Universal_GA_EHSI_v0.7.5_External.py'),'utf8');
+const root=__dirname,src=fs.readFileSync(path.join(root,'Universal_GA_EHSI_v0.7.6_External.py'),'utf8');
 const html=src.split("HTML = r'''")[1].split("'''")[0].replace('/* TYPOGRAPHY_HELPER */',fs.readFileSync(path.join(root,'typography.js'),'utf8'));
 const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]);
 const realMetrics=process.env.EHSI_REAL_FONT_METRICS==='1'?require('@napi-rs/canvas').createCanvas(1,1).getContext('2d'):null;
@@ -100,9 +100,40 @@ pass('weather palette and explicit, separate unobserved coverage mask',`
  function fixture(p,missing=false){let rows=[];for(let y=-6;y<=6;y++)for(let x=-6;x<=6;x++)if(!missing||Math.abs(x)>1)rows.push([x/60,y/60,p,1]);return wxBuildRaster({rows,cx:.5,cy:.5,span:.00023,n:64,maxAge:85})}
  let dry=fixture(0),wet=fixture(.36),gap=fixture(.2,true);const k=(32*64+32)*4;
  assert.equal(dry.pixels[k+3],0);assert.equal(dry.coverageMask[k+3],0);
- assert.equal(wet.pixels[k+3],255);assert.deepEqual(Array.from(wet.pixels.slice(k,k+3)),[241,213,36]);assert.equal(wet.coverageMask[k+3],0);
+ assert.equal(wet.pixels[k+3],255);assert.deepEqual(Array.from(wet.pixels.slice(k,k+3)),[16,0,245]);assert.equal(wet.coverageMask[k+3],0);
  assert.equal(gap.pixels[k+3],0);assert(gap.coverageMask[k+3]>=210);assert(gap.coverage<wet.coverage);
  `);
+pass('all nine provisional WX bands, dry, trace, stale and missing samples',`{
+ const expected=[[188,228,237],[0,229,255],[100,149,237],[16,0,245],[0,237,0],[85,165,0],[52,124,0],[255,240,0],[255,204,0]];
+ function scan(p,age=1){let rows=[];for(let y=-6;y<=6;y++)for(let x=-6;x<=6;x++)rows.push([x/60,y/60,p,age]);return {rows,cx:.5,cy:.5,span:.00023,n:64,maxAge:85}}
+ // Serialize as the actual background worker does: no dependency on main-thread globals.
+ const workerFn=eval('('+wxBuildRaster.toString()+')');
+ const k=(32*64+32)*4;
+ for(let i=0;i<9;i++){
+  let r=workerFn(scan(i===0?.0001:i*.1+.05));
+  assert.deepEqual(Array.from(r.pixels.slice(k,k+3)),expected[i]);assert.equal(r.pixels[k+3],255);
+  assert.equal(r.band_counts[i],r.wet);assert.equal(r.band_counts.reduce((a,b)=>a+b,0),r.wet);
+  assert.equal(r.coverageMask[k+3],0);
+ }
+ let dry=workerFn(scan(0)),stale=workerFn(scan(.9,86));
+ assert.equal(dry.pixels[k+3],0);assert.equal(dry.coverageMask[k+3],0);
+ assert.equal(stale.pixels[k+3],0);assert(stale.coverageMask[k+3]>0);
+ assert.equal(WX_INTERVAL_MS,30000);assert.equal(WX_SAMPLE_TTL_S,85);assert.equal(WX_FRAME_TTL_MS,120000);
+ assert.equal(WX_CACHE_KEY,'universal.ga.ehsi.weather.v076-native-provisional');
+ }
+ `);
+pass('stale reason, coverage acceptance and convection age isolation',`{
+ live=true;hasPosition=true;telemetry={fresh:true,age_ms:0};latestReceipt=performance.now();
+ const now=performance.now();wxRaster={coverage:.95,receipt:now,expiry:now+40000,convectiveEpoch:now-1000,convective:[[0,0,.5,30],[0,0,.7,84]]};
+ assert.equal(wxStaleReason(now),null);assert.equal(wxCurrentConvection(now).length,1);
+ assert.equal(wxCurrentConvection(now+55000).length,0);
+ wxStatus('holding',{last_candidate:'rejected: coverage/extent guard'});wxStatus('refreshing');assert.equal(wxInfo.last_candidate,'rejected: coverage/extent guard');
+ wxRaster.expiry=now-1000;assert.equal(wxStaleReason(now),'oldest displayed sample expired');assert.equal(wxCurrentConvection(now).length,0);
+ wxRaster.cached=true;assert.equal(wxStaleReason(now),'cached image (always stale)');
+ const old={cx:.5,cy:.5,span:.1,coverage:.95};
+ assert(!wxCandidateAllowed({...old,valid:1,coverage:.2},old,now));assert(wxCandidateAllowed({...old,valid:1,coverage:.8},old,now));
+ wxRaster=null;live=false;
+ }`);
 viewport={width:400,height:400*25/24};window.devicePixelRatio=1.5;
 pass('compact 400 CSS px canvas with VSD and terrain warnings',`{
  live=false;hasPosition=true;dataSources={terrain_available:true};$('vsdEnabled').checked=true;$('vsdDirection').value='TRK';$('vsdWidth').value='0.5';range=40;plotMode('ARC');tfcOn=true;setTerrain(true);

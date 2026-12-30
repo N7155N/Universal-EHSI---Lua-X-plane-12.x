@@ -2,17 +2,17 @@
 setlocal
 cd /d "%~dp0"
 set "DESKTOP=%LOCALAPPDATA%\UniversalGAEHSI\DesktopRuntime"
-echo Universal GA EHSI v0.7.5 - Compact display, terrain and weather
+echo Universal GA EHSI v0.7.6 - Native weather harmonisation
 if /I "%~1"=="--setup-desktop" goto setup
 if /I "%~1"=="--self-test" goto selftest
 if exist "%DESKTOP%\.ready-v0.6.0" (
-    "%DESKTOP%\Scripts\python.exe" "%~dp0Universal_GA_EHSI_v0.7.5_External.py" %*
+    "%DESKTOP%\Scripts\python.exe" "%~dp0Universal_GA_EHSI_v0.7.6_External.py" %*
 ) else (
     where python.exe >nul 2>&1
     if errorlevel 1 (
-        py.exe -3 "%~dp0Universal_GA_EHSI_v0.7.5_External.py" %*
+        py.exe -3 "%~dp0Universal_GA_EHSI_v0.7.6_External.py" %*
     ) else (
-        python.exe "%~dp0Universal_GA_EHSI_v0.7.5_External.py" %*
+        python.exe "%~dp0Universal_GA_EHSI_v0.7.6_External.py" %*
     )
 )
 set "RESULT=%ERRORLEVEL%"

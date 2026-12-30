@@ -1,14 +1,15 @@
 {
   "project": "Universal_GA_EHSI",
-  "version": "0.7.5",
-  "base_version": "0.7.4",
-  "base_python_sha256": "5938e363e9e8d11f92f26a1f0af1edc0a31e4c38c1c98241836f4c8ef2034c90",
+  "version": "0.7.6",
+  "base_version": "0.7.5",
+  "base_commit": "5950b278d0def377a3d0c3ffd698cce231eb6a72",
+  "base_python_sha256": "1fc3b0b01d3ad1346d477fcf24de0cf30404cd831db1e3f69a9933075cdfbcbc",
   "alerts": false,
-  "status": "TEST_BUILD_WINDOWS_RESIZE_AND_DATUM_VALIDATION_PENDING",
+  "status": "TEST_BUILD_PROVISIONAL_WEATHER_PALETTE_LIVE_VALIDATION_PENDING",
   "files": {
     "Choose_Data_Mode.cmd": {
       "bytes": 90,
-      "sha256": "5b045cfe4d088d0d16060f70eb0a4dde39977c5f4c8814018a00e58049261d26"
+      "sha256": "57594dae10ff4aaf97de69a2dfadd3b2a9c2192ac2baaab4e08f3e456a0fca40"
     },
     "FROZEN_DATA_SOURCE_ALLOCATION_v1.0.md": {
       "bytes": 2364,
@@ -22,9 +23,9 @@
       "bytes": 1070,
       "sha256": "86512afb556fb0f8feb16531fc66269905d65d567e4497d3c2a737cea8e05ac4"
     },
-    "Start_EHSI_v0.7.5.cmd": {
-      "bytes": 2013,
-      "sha256": "42c3e450d31a7f1901d90efd6e137392fffa61b6c9d410c2c14b3099fb50adcf"
+    "Start_EHSI_v0.7.6.cmd": {
+      "bytes": 2005,
+      "sha256": "9cf4af30724ad737604b777af4becb1006bc0027318b3c9e3943101701bf4c0f"
     },
     "Terrain_Datum_Check.cmd": {
       "bytes": 250,
@@ -50,9 +51,13 @@
       "bytes": 1783,
       "sha256": "a2729c388e8ecdfadf06f8d360fa07ee8f8cb7011219c4d6d8c0fed315c62d4f"
     },
-    "Universal_GA_EHSI_v0.7.5_External.py": {
-      "bytes": 215017,
-      "sha256": "1fc3b0b01d3ad1346d477fcf24de0cf30404cd831db1e3f69a9933075cdfbcbc"
+    "Universal_GA_EHSI_ReleaseNotes_v0.7.6.md": {
+      "bytes": 3856,
+      "sha256": "c79aa5aa1d35eed3bb0432d090c4e17720fa0c2acdd851a49b111a3a94b11b6c"
+    },
+    "Universal_GA_EHSI_v0.7.6_External.py": {
+      "bytes": 217356,
+      "sha256": "c1d9a1ed8308e1bc66d3705e64024311fb7036f1455a230345d5c4d2209864b2"
     },
     "WINDOWS_WEBVIEW_ACCEPTANCE_v0.7.2.md": {
       "bytes": 4176,
@@ -84,7 +89,7 @@
     },
     "test_source_modes.py": {
       "bytes": 2358,
-      "sha256": "edd6866ccf4710306346461b96b04f3056c35e3f4330322d1363b7d0bc79b4c5"
+      "sha256": "6b538c8537e1c02cafac911beb24aebcc65d2dac4c54d1be91f3ad89b2c5c643"
     },
     "test_terrain.py": {
       "bytes": 3530,
@@ -96,11 +101,11 @@
     },
     "test_typography.py": {
       "bytes": 3431,
-      "sha256": "78526a8c274a06c8b59ad99d5f6ea261a48c95495fa5e72b1b8806e285c4d607"
+      "sha256": "528c92cfe699af5f029b88747fae40818e2a4e0f1cf6a20863513ed93d93c81b"
     },
     "test_typography_node.js": {
-      "bytes": 12448,
-      "sha256": "0fe61086916d12e233cc65c48d14d510bb14ee952908c221179c2b60c3b2c32a"
+      "bytes": 14744,
+      "sha256": "a37eb17756a8a0629ef6750596aa6930aba351398b8805c55daa3800ddd98888"
     },
     "test_window_geometry.py": {
       "bytes": 867,
