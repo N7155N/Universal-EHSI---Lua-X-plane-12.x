@@ -1,0 +1,12 @@
+v0.7.8 — build environment, not new live simulator validation
+PASS: replays all 3 user-provided live A320 captures (NAV, HDG, NAV).
+PASS: FMS mode agreement, stale and unknown fail-closed, GA unchanged, FO selection.
+PASS: HTTP Native mode OPERA rejection, Hybrid route and disabled worker.
+PASS: Python syntax; baseline source-mode tests (3), window geometry (3), terrain (7).
+PASS: fake Canvas/DOM Node regression suite, native weather/CONV, VSD, compact display,
+      OPERA source switching and compact FMS readout. Not actual Windows/WebView.
+PASS: real pyproj/Pillow synthetic Mercator projection, RGBA dry/missing/wet and orientation.
+NOT RUN: terrain rasterio fixture and new HDF5 acquisition fixture: dependencies absent
+         in build environment. Prior v0.7.7 HDF5/live OPERA evidence remains separate.
+NOT RUN: new online OPERA query, actual Windows WebView, simulator, databases or executable.
+No bundled API key, radar composite, user capture, or proprietary aircraft data.
